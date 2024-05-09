@@ -1,5 +1,6 @@
 using BlogApp.DAL;
 using BlogApp.Services;
+using MediatR.NotificationPublishers;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +21,11 @@ builder.Services.AddTransient<UploadService>();
 builder.Services.AddTransient<UserService>();
 builder.Services.AddTransient<CommentService>();
 builder.Services.AddTransient<TagService>();
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssemblyContaining<Program>();
+    cfg.NotificationPublisher = new TaskWhenAllPublisher();
+});
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
